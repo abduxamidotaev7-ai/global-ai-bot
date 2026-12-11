@@ -25,7 +25,7 @@ API_KEYS = [k.strip() for k in RAW_KEYS.split(",") if k.strip()]
 
 # ================= GLOBAL SETTINGS =================
 FREE_DAILY_LIMIT = 5        # Кунлик бепул саволлар сони: 5 та
-VIP_PRICE_STARS = 50        # 30 кунлик обуна нархи: 25 Stars (~$0.50)
+VIP_PRICE_STARS = 25        # 30 кунлик обуна нархи: 25 Stars (~$0.50)
 VIP_DAYS = 30               # Обуна муддати: 30 кун
 COOLDOWN_SECONDS = 10       # Саволлар орасидаги кутиш вақти (сония)
 OWNER_ID = 939339248        # <--- ШУ ЕРГА ЎЗ TELEGRAM ID РАҚАМИНГИЗНИ ЁЗИНГ!
@@ -100,7 +100,7 @@ def get_reply_keyboard(bot_username, show_fun_btn=True):
     markup = InlineKeyboardMarkup()
     if show_fun_btn:
         markup.add(InlineKeyboardButton(text="🎭 Explain in a Fun Way", callback_data="fun_explain"))
-    markup.add(InlineKeyboardButton(text=f"💎 Unlimited VIP ({VIP_PRICE_STARS} Stars)", url=f"https://t.me{bot_username}?start=vip"))
+    markup.add(InlineKeyboardButton(text=f"💎 Unlimited VIP ({VIP_PRICE_STARS} Stars)", url=f"https://t.me/{bot_username}?start=vip"))
     return markup
 
 @bot.message_handler(commands=['start', 'vip'])
@@ -184,7 +184,7 @@ def ask_ai(message):
 
         if user_usage[user_id]["count"] >= FREE_DAILY_LIMIT:
             markup = InlineKeyboardMarkup()
-            markup.add(InlineKeyboardButton(text=f"💎 Get Unlimited VIP ({VIP_PRICE_STARS} Stars)", url=f"https://t.me{bot_username}?start=vip"))
+            markup.add(InlineKeyboardButton(text=f"💎 Get Unlimited VIP ({VIP_PRICE_STARS} Stars)", url=f"https://t.me/{bot_username}?start=vip"))
             bot.reply_to(
                 message,
                 f"🚫 Daily free limit reached ({FREE_DAILY_LIMIT}/{FREE_DAILY_LIMIT}).\n"
